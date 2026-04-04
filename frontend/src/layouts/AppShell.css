@@ -1,0 +1,204 @@
+.tl-app {
+  min-height: 100dvh;
+  display: flex;
+  background: var(--tl-bg-base);
+  --tl-sidebar-current: var(--tl-sidebar-w);
+}
+
+.tl-app--collapsed {
+  --tl-sidebar-current: var(--tl-sidebar-collapsed);
+}
+
+.tl-app__main {
+  flex: 1;
+  margin-left: var(--tl-sidebar-current);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--tl-transition);
+}
+
+.tl-app--mobile .tl-app__main {
+  margin-left: 0;
+}
+
+.tl-mobile-nav-backdrop {
+  display: none;
+}
+
+.tl-app--mobile.tl-app--mobile-nav-open .tl-mobile-nav-backdrop {
+  display: block;
+  position: fixed;
+  top: var(--tl-topbar-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.48);
+  animation: tl-fade-in 0.2s ease;
+}
+
+.tl-app__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+}
+
+.tl-app__content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  background: linear-gradient(180deg, var(--tl-bg-base) 0%, var(--tl-bg-secondary) 55%);
+}
+
+/* Right contextual panel (dashboard / alerts / reports) */
+.tl-app__right {
+  width: min(360px, 38vw);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--tl-border);
+  background: var(--tl-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: -12px 0 40px -24px rgba(0, 0, 0, 0.45);
+}
+
+.tl-app__right--hidden {
+  display: none;
+}
+
+.tl-app__right-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1rem 0.65rem;
+  border-bottom: 1px solid var(--tl-border);
+  flex-shrink: 0;
+}
+
+.tl-app__right-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--tl-text-primary);
+  line-height: 1.3;
+}
+
+.tl-app__right-close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--tl-radius-md);
+  border: 1px solid var(--tl-border);
+  background: transparent;
+  color: var(--tl-text-muted);
+  cursor: pointer;
+  transition:
+    background var(--tl-transition),
+    color var(--tl-transition),
+    border-color var(--tl-transition);
+}
+
+.tl-app__right-close:hover {
+  background: var(--tl-bg-secondary);
+  color: var(--tl-text-primary);
+}
+
+.tl-app__right-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: var(--tl-text-secondary);
+}
+
+.tl-right-panel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.tl-right-panel-stack a {
+  color: var(--tl-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tl-right-panel-stack a:hover {
+  text-decoration: underline;
+}
+
+.tl-right-panel-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--tl-radius-md);
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px solid var(--tl-border);
+}
+
+.tl-right-panel-kpi__label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tl-text-muted);
+}
+
+.tl-right-panel-kpi__value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tl-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-right-panel-backdrop {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .tl-app--right-open .tl-right-panel-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 28;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .tl-app__right:not(.tl-app__right--hidden) {
+    position: fixed;
+    top: var(--tl-topbar-h);
+    right: 0;
+    bottom: 0;
+    width: min(360px, 92vw);
+    z-index: 29;
+    max-height: none;
+    animation: tl-right-drawer-in 0.22s ease;
+  }
+}
+
+@keyframes tl-right-drawer-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0.96;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

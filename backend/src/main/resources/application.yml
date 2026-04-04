@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: treasurylens-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  flyway:
+    enabled: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  security:
+    dev-auth-enabled: ${DEV_AUTH_ENABLED:false}
+    jwt-secret: ${JWT_SECRET:}
+    cognito-issuer: ${COGNITO_ISSUER:}
+  marketdata:
+    enabled: ${MARKETDATA_ENABLED:true}
+    coingecko-base-url: ${COINGECKO_BASE_URL:https://api.coingecko.com/api/v3}
+    finnhub-base-url: ${FINNHUB_BASE_URL:https://finnhub.io/api/v1}
+    stock-api-key: ${STOCK_API_KEY:}
+    cron: ${MARKETDATA_CRON:0 0 * * * *}
+    coingecko-symbol-map:
+      BTC: bitcoin
+      ETH: ethereum
+      SOL: solana
+      USDC: usd-coin
+      USDT: tether
+  reports:
+    storage-dir: ${REPORT_STORAGE_DIR:./data/reports}
+    s3:
+      bucket: ${REPORT_BUCKET_NAME:}
+      region: ${AWS_REGION:}
+      prefix: ${REPORT_S3_PREFIX:}
+      presigned-expiry-minutes: ${REPORT_PRESIGNED_EXPIRY_MINUTES:15}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com}
+    model-fast: ${GEMINI_MODEL_FAST:gemini-2.0-flash}
+    model-lite: ${GEMINI_MODEL_LITE:gemini-2.0-flash}
+    max-requests-per-user-per-day: ${GEMINI_MAX_REQUESTS_PER_USER_PER_DAY:50}
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN

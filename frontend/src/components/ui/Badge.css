@@ -1,0 +1,50 @@
+.tl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.tl-badge--neutral {
+  background: var(--tl-bg-secondary);
+  color: var(--tl-text-muted);
+  border-color: var(--tl-border);
+}
+
+.tl-badge--accent {
+  background: var(--tl-accent-muted);
+  color: var(--tl-accent-hover);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.tl-badge--ai {
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--tl-info);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.tl-badge--success {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--tl-success);
+}
+
+.tl-badge--danger {
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--tl-danger);
+}
+
+.tl-badge--warning {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--tl-warning);
+}
+
+.tl-badge--teal {
+  background: var(--tl-teal-muted);
+  color: var(--tl-teal);
+}

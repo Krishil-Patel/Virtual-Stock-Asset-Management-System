@@ -1,0 +1,13 @@
+package com.treasurylens.enums.ai;
+
+public enum AiQueryType {
+    DASHBOARD_SUMMARY,
+    WEEKLY_SUMMARY,
+    PORTFOLIO_EXPLANATION,
+    ALERT_EXPLANATION,
+    CONCENTRATION_RISK,
+    TOP_MOVERS,
+    TRANSACTION_ANOMALY,
+    REPORT_NARRATIVE,
+    COPILOT_GENERAL
+}

@@ -1,0 +1,59 @@
+.tl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.tl-field__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tl-text-muted);
+}
+
+.tl-input {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  font-family: var(--tl-font);
+  font-size: 0.875rem;
+  color: var(--tl-text-primary);
+  background: var(--tl-bg-secondary);
+  border: 1px solid var(--tl-border-strong);
+  border-radius: var(--tl-radius-md);
+  outline: none;
+  transition:
+    border-color var(--tl-transition),
+    box-shadow var(--tl-transition);
+}
+
+.tl-input::placeholder {
+  color: var(--tl-text-muted);
+}
+
+.tl-input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.tl-input:focus {
+  border-color: var(--tl-accent);
+  box-shadow: 0 0 0 3px var(--tl-accent-muted);
+}
+
+.tl-input--error {
+  border-color: color-mix(in srgb, var(--tl-danger) 55%, var(--tl-border-strong));
+}
+
+.tl-input--error:focus {
+  border-color: var(--tl-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tl-danger) 18%, transparent);
+}
+
+.tl-field__error {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--tl-danger);
+}

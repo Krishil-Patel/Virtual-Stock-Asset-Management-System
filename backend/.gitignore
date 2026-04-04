@@ -1,0 +1,11 @@
+/target/
+/data/
+.env
+.env.*
+!.env.example
+!.mvn/wrapper/maven-wrapper.jar
+*.iml
+.idea/
+.project
+.classpath
+.settings/
